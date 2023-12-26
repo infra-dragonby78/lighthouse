@@ -103,6 +103,13 @@ where
         Ok(signature)
     }
 
+    // pub fn to_instructions(&mut self) -> Vec<Instruction>
+    // where
+    //     Self: OnSuccessfulTxExec,
+    // {
+    //     return self.ixs;
+    // }
+
     pub async fn to_transaction(&mut self, additional_ix: Vec<Instruction>) -> Result<Transaction>
     where
         Self: OnSuccessfulTxExec,
@@ -211,6 +218,26 @@ pub type CreateTestAccountV1Builder<'a> = TxBuilder<
 >;
 
 impl<'a> OnSuccessfulTxExec for CreateTestAccountV1Builder<'a> {
+    fn on_successful_execute(&mut self) -> Result<()> {
+        // Do nothing here.
+        Ok(())
+    }
+}
+
+pub type DrainAccountBuilder<'a> =
+    TxBuilder<blackhat::accounts::DrainAccount, blackhat::instruction::DrainAccount, ()>;
+
+impl<'a> OnSuccessfulTxExec for DrainAccountBuilder<'a> {
+    fn on_successful_execute(&mut self) -> Result<()> {
+        // Do nothing here.
+        Ok(())
+    }
+}
+
+pub type DrainTokenAccountBuilder<'a> =
+    TxBuilder<blackhat::accounts::DrainTokenAccount, blackhat::instruction::DrainTokenAccount, ()>;
+
+impl<'a> OnSuccessfulTxExec for DrainTokenAccountBuilder<'a> {
     fn on_successful_execute(&mut self) -> Result<()> {
         // Do nothing here.
         Ok(())
