@@ -11,12 +11,11 @@ use solana_program::{
     msg,
 };
 
-pub(crate) struct AssertWithTargetContext<'info> {
-    // pub(crate) lighthouse_program: Program<'a, 'info>,
+pub(crate) struct AssertWithAccountContext<'info> {
     pub(crate) target_account: AccountInfo<'info>,
 }
 
-impl<'info> AssertWithTargetContext<'info> {
+impl<'info> AssertWithAccountContext<'info> {
     pub(crate) fn load(account_iter: &mut Iter<AccountInfo<'info>>) -> Result<Self> {
         Ok(Self {
             target_account: next_account_info(account_iter)?.clone(),
@@ -25,7 +24,7 @@ impl<'info> AssertWithTargetContext<'info> {
 }
 
 pub(crate) fn assert_with_account<'info, T: Assert<AccountInfo<'info>>>(
-    assert_context: &AssertWithTargetContext<'info>,
+    assert_context: &AssertWithAccountContext<'info>,
     assertion: &T,
     config: Option<AssertionConfigV1>,
 ) -> Result<()> {
