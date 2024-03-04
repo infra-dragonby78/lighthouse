@@ -12,7 +12,7 @@ use borsh::BorshSerialize;
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum LogLevel {
     Silent,
-    PlaintextLog,
-    EventLog,
+    PlaintextMsgLog,
+    SerializedMsgLog,
     CpiLog,
 }
