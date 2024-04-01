@@ -24,15 +24,6 @@ pub struct TestAccount {
 Say we wanted to assert on the _balance_ field in our TestAccount struct. If the struct uses a serialization schema that uses little-endian for integers (borsh, bytemuck, ...) we can deserialize the field and assert on that value at runtime!
 
 {% dialect-switcher title="" %}
-{% dialect title="TypeScript" id="typescript" %}
-{% totem %}
-
-```ts
-TODO
-```
-
-{% /totem %}
-{% /dialect %}
 {% dialect title="Rust" id="rust" %}
 {% totem %}
 
@@ -84,11 +75,3 @@ AssertAccountDataBuilder::new()
 {% /totem %}
 {% /dialect %}
 {% /dialect-switcher %}
-
-TODO
-TODO
-TODO
-TODO
-TODO
-TODO
-TODO
